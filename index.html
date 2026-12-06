@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
@@ -220,6 +220,19 @@ span.slot{display:inline-block;padding:0 5px;margin:0 1px;color:var(--red);borde
 .f-div{display:inline-block;width:1px;height:15px;background:var(--line-mid);margin:0 4px;vertical-align:-3px}
 .xs-tip{font-family:var(--serif);font-size:13.5px;line-height:1.75;color:var(--faint);background:var(--surface-2);border-left:2px solid var(--line-mid);padding:7px 10px;margin:0 0 10px}
 /* 官方背诵提纲 */
+/* 大牙带背 */
+.dy-part{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.dy-part-t{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.dy-pn{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.04em}
+.dy-item{border:1px solid var(--line-mid);background:var(--surface);margin-bottom:16px}
+.dy-t{background:var(--surface-2);border-bottom:1px solid var(--line-mid);padding:10px 14px;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink)}
+.dy-n{float:right;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--faint)}
+.dy-scope{padding:9px 14px;font-family:var(--serif);font-size:13.5px;line-height:1.75;color:var(--muted);background:#fbfaf6;border-bottom:1px dashed var(--line-mid)}
+.dy-scope b{font-family:var(--sans);font-size:10px;letter-spacing:.1em;color:var(--accent);border:1px solid var(--accent);padding:1px 5px;margin-right:9px;border-radius:2px;vertical-align:2px}
+.dy-step{display:flex;gap:12px;padding:9px 14px;border-bottom:1px dashed var(--line)}
+.dy-step:last-child{border-bottom:0}
+.dy-k{flex:0 0 68px;font-family:var(--sans);font-size:12px;color:var(--accent);padding-top:2px}
+.dy-v{flex:1;margin:0;font-family:var(--serif);font-size:14.5px;line-height:1.9;color:#22242a;text-align:justify}
 .xs-mode{display:inline-flex;border:1px solid var(--line-mid);margin:16px 0 4px}
 .xs-mode button{font-family:var(--sans);font-size:13px;padding:7px 18px;background:transparent;border:0;border-right:1px solid var(--line-mid);color:var(--muted);cursor:pointer;transition:.15s}
 .xs-mode button:last-child{border-right:0}
@@ -438,10 +451,11 @@ tr.linkable:hover td.name{background:var(--red-soft)}
       </div>
     </div>
     <nav class="nav" id="nav">
-      <button class="nav-btn" data-view="xs">肖四</button>
+      <button class="nav-btn on" data-view="xs">肖四</button>
+      <button class="nav-btn" data-view="dy">大牙</button>
       <button class="nav-btn" data-view="ks">选择题</button>
       <button class="nav-btn" data-view="xb">肖八</button>
-      <button class="nav-btn on" data-view="cards">背诵卡</button>
+      <button class="nav-btn" data-view="cards">背诵卡</button>
       <button class="nav-btn" data-view="principles">原理表</button>
     </nav>
   </div>
@@ -529,6 +543,21 @@ tr.linkable:hover td.name{background:var(--red-soft)}
     <p class="tbl-note">
       底注：自信自立 &amp; 守正创新 &amp; 问题导向 &amp; 系统思维 &amp; 历史思维 &amp; 战略思维 —— 这六个词是马原分析题的高频落脚点。
     </p>
+  </div>
+</section>
+
+<!-- ============ 大牙带背 ============ -->
+<section class="view" id="view-dy">
+  <div class="wrap" style="padding-top:30px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="sec-idx">牙</span>
+      <span class="sec-title">大牙 · 马原分析题带背</span>
+      <span class="sec-page">按知识板块</span>
+    </div>
+    <p class="tbl-note" style="margin-top:12px">
+      肖四马原分析题按<b>知识板块</b>重新归类：先看适用范围判断用哪个原理，再按「抛出考点 → 解释考点 → 阐明关系 → 方法论 → 结合材料」五步展开。同一原理可套不同题目。
+    </p>
+    <div id="dyRoot"></div>
   </div>
 </section>
 
@@ -1576,6 +1605,14 @@ const KS = [
   }
 ];
 
+/* ================= 大牙带背 ================= */
+const DY = [
+  {part:"一、唯物论部分",items:[{t:"原理 1：主观能动性与客观规律性的关系",scope:"主要适用环境治理、科技攻关、大型工程中，人类在尊重规律的前提下，取得了什么样的成果。",steps:[{k:"抛出考点",v:"正确认识和把握物质与意识的辩证关系，必须处理好主观能动性与客观规律性之间的关系。"},{k:"解释考点",v:"无"},{k:"阐明关系",v:"首先，尊重客观规律是正确发挥主观能动性的前提。人们只有在认识和掌握客观规律的前提下，才能达到认识世界与改造世界的目的。其次，人们只有充分发挥主观能动性，才能正确认识规律和利用规律，并按照客观规律办事，以满足人类自身的需要。"},{k:"方法论",v:"要求我们想问题、办事情，要把尊重客观规律和发挥主观能动性有机地结合起来。"},{k:"结合材料",v:"略"}]},{t:"原理 2：正确处理人与自然的关系",scope:"我们为什么必须重视保护自然资源和保护生态环境？环境治理中，我们该如何做？如何看待当今的环境污染问题？",steps:[{k:"原理内容",v:"①自然地理环境是人类社会生存和发展永恒的、必要的条件，是人们生活生产的自然基础。\n②当今世界出现的生态、环境、人口、资源等全球危机问题，并不单纯是自然系统内平衡关系的严重破坏，实际上也是人与自然关系的严重失衡。\n③马克思主义认为，应当合理地调节人与自然之间的物质变换，在最无愧于和最适合人类本性的条件下进行这种物质变换。"},{k:"方法论",v:"人类必须尊重自然、顺应自然、保护自然。"}]}]},
+  {part:"二、辩证法部分",items:[{t:"原理 1：事物联系的普遍性原理",scope:"A 与 B 相联系，B 与 C 相联系，ABC 同处于一个统一体之中。例如山水林田草一体化治理。",steps:[{k:"抛出考点",v:"联系的观点是唯物辩证法的总观点和总特征之一。世界上的万事万物是相互联系的。"},{k:"解释考点",v:"联系具有普遍性。任何事物都不能孤立存在，都同其他事物处于一定的联系之中。整个世界是相互联系的统一整体。联系具有条件性。在尊重客观规律的前提下，人可以改变和创造条件，推动事物朝着有利于自身的方向发展。"},{k:"阐明关系",v:"无"},{k:"方法论",v:"无"},{k:"结合材料",v:"略"}]},{t:"原理 2：矛盾普遍性与特殊性",scope:"题干出现精准施策、对症下药、因地制宜、一人一方、分清主次、具体问题具体分析，可用此原理。",steps:[{k:"抛出考点",v:"事物的矛盾既具有普遍性，又具有特殊性，是二者的辩证统一。"},{k:"解释考点",v:"矛盾的普遍性，即矛盾无处不在、无时不有。矛盾的特殊性，即各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。矛盾的特殊性决定了事物的不同性质。只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律。"},{k:"阐明关系",v:"矛盾的普遍性即矛盾的共性，矛盾的特殊性即矛盾的个性。任何现实存在的事物都是共性与个性的统一，共性寓于个性之中，个性离不开共性。"},{k:"方法论",v:"无"},{k:"结合材料",v:"略"}]},{t:"原理 3：矛盾同一性与斗争性",scope:"题干中出现“危”与“机”、成功与失败、好与坏、新与旧、有利与不利、否极泰来、福祸相依等，可用此原理。",steps:[{k:"抛出考点",v:"矛盾的同一性和斗争性是矛盾的两种基本属性。"},{k:"解释考点",v:"同一性是指矛盾双方相互依存、相互贯通的性质和趋势；斗争性是指矛盾双方相互排斥、相互分离的性质和趋势。"},{k:"阐明关系",v:"矛盾的同一性与斗争性是辩证统一的关系，斗争性寓于同一性之中，同一性通过斗争性体现出来。矛盾的同一性与斗争的辩证运动，推动了事物的发展。"},{k:"方法论",v:"该原理说明事物的发展不仅表现为“相反相成”，而且表现为“相辅相成”，这就要求我们在分析解决矛盾时，必须在对立中把握同一，在同一中把握对立，促进事物的转化。"},{k:"结合材料",v:"无"}]},{t:"原理 4：辩证思维、系统思维、创新思维",scope:"此考点一般会在题干中明确指出，例如“分析材料，思考材料中 XX 观点体现了怎样的思维能力？”",steps:[{k:"一、辩证思维能力",v:"辩证思维就是在分析和解决问题时贯彻运用唯物辩证法的基本观点和方法，辩证思维要求我们用联系、发展、全面的观点看问题，把握事物的本质和发展规律。在对立中把握统一、在统一中把握对立，运用辩证思维谋划事业发展。"},{k:"二、系统思维能力",v:"①万事万物是相互联系、相互依存的，只有用普遍联系的、全面系统的、发展变化的观点观察事物，才能把握事物发展规律。\n②坚持系统思维，就是要把事物放在普遍联系的系统中来把握，在动态过程中把握事物，力求获得问题的最优解。"},{k:"三、创新思维能力",v:"创新思维是对常规思维的突破，意味着不墨守成规，在求新、求变中创造性地提出问题和解决问题。"}]}]},
+  {part:"三、认识论部分",items:[{t:"原理 1：认识过程中非理性因素的重要性",scope:"题干或材料中，如果在说明联想、信念、意志、想象、精神的作用，可用此原理。",steps:[{k:"抛出考点",v:"在认识的辩证运动中，我们既要注重理性因素的作用，同时也不可忽视非理性因素的重要作用。"},{k:"解释考点",v:"非理性因素主要是指认识主体的情感和意志。非理性因素对于人的认识能力和认识活动具有激活、驱动和控制作用。"},{k:"阐明关系",v:"无"},{k:"方法论",v:"要求我们在实践活动中，必须重视非理性因素的作用。"},{k:"结合材料",v:"无"}]},{t:"原理 2：实践与认识的辩证关系",scope:"题干或材料中在说明去做什么必须学习理论，阐述理论与实践的关系可用此原理；或题干中明确指出“从实践与认识的辩证关系原理说明……”",steps:[{k:"抛出考点",v:"实践与认识是辩证统一的关系。"},{k:"解释考点",v:"实践是人类能动地改造世界的社会性的物质活动。认识的本质是主体在实践的基础上对客体的能动反映。"},{k:"阐明关系",v:"一方面，实践决定认识，实践是认识的来源、认识发展的动力、认识的目的、检验认识真理性的唯一标准。另一方面，认识对实践具有能动反作用，正确认识能推动实践的发展，错误认识会阻碍实践的发展。实践与认识的辩证运动，是实践、认识、再实践、再认识，循环往复无限发展的过程。"},{k:"方法论",v:"无"},{k:"结合材料",v:"略"}]},{t:"原理 3：实践的真理尺度与价值尺度的辩证统一关系",scope:"主要适用环境治理、科技发展、大型工程中，我们做什么是为了满足人类自身的需要，要造福人类，可用此原理。",steps:[{k:"抛出考点",v:"任何成功的实践都是真理尺度和价值尺度的统一。"},{k:"解释考点",v:"实践的真理尺度是指实践中人们必须遵循真理的指导。实践的价值尺度是指在实践中人们按照自己的尺度和需要去认识世界和改造世界。"},{k:"阐明关系",v:"实践的真理尺度和价值尺度是辩证统一的关系。一方面，价值尺度必须以真理为前提。另一方面，人类自身需要的内在尺度，推动着人们不断发现新的真理。"},{k:"方法论",v:"无"},{k:"结合材料",v:"略"}]},{t:"原理 4：守正创新——坚持守正创新，实现理论创新与实践创新的良性互动",scope:"一般会直接点明考点，或在材料题干中明确指出“创新”。",steps:[{k:"抛出考点",v:"人类认识世界改造世界的过程，是一个包含创新的发展过程，创新主要包括实践创新和理论创新两个方面。"},{k:"解释考点",v:"无"},{k:"阐明关系",v:"一方面实践创新为理论创新提供不竭动力，另一方面理论创新为实践创新提供了科学的行动指南。"},{k:"方法论",v:"我们要努力实现实践创新与理论创新的良性互动。"},{k:"结合材料",v:"略"}]}]},
+  {part:"四、唯物史观",items:[{t:"原理 1：科学技术的作用",scope:"当今社会出现什么样的新技术，我们利用了什么新技术，新技术暴露出哪些问题。",steps:[{k:"抛出考点",v:"科学技术是推动社会文明进步的重要力量。但是，科学技术的发展是一把“双刃剑”。"},{k:"解释考点",v:"科学技术在促进经济和社会发展造福于人类的同时，也可能在一定条件下对人类的生存和发展带来消极后果。科学技术的作用会受到主客观条件的制约。"},{k:"阐明关系",v:"无"},{k:"方法论",v:"我们必须要用合理的社会制度保障科学技术的正确运用，使科学技术为人类造福。"}]},{t:"原理 2：人民群众在历史发展中的作用",scope:"题干或材料中突出“尊重人民群众的首创精神”“必须以人民为中心”“坚持人民立场”等说明人民群众的重要性，可用此原理。",steps:[{k:"抛出考点",v:"在社会历史发展过程中，人民群众起着决定性的作用。"},{k:"解释考点",v:"人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。"},{k:"阐明关系",v:"无"},{k:"方法论",v:"我们必须贯彻群众路线，虚心向人民群众学习，尊重群众首创精神。"},{k:"结合材料",v:"“尊重群众首创精神”体现了这一原理的要求。"}]}]}
+];
+
 /* ================= 官方背诵提纲 ================= */
 const OL = [
   {set:1,no:34,parts:[{t:"（1）矛盾的普遍性和特殊性的辩证关系原理（共性和个性的有机统一）",pts:["矛盾具有普遍性，即矛盾无处不在、无时不有；矛盾具有特殊性，即各个具体事物的矛盾、每一个矛盾的各个方面在发展的不同阶段上各有其特点。\n矛盾的特殊性决定了事物的不同性质。只有具体分析矛盾的特殊性，才能认清事物的本质和发展规律，并采取正确的方法和措施去解决矛盾，推动事物的发展。","任何现实存在的事物的矛盾都是共性和个性的有机统一，共性寓于个性之中，没有离开个性的共性，也没有离开共性的个性。"]},{t:"（2）系统思维和系统观念；人民群众是历史的创造者（群众路线与群众观点）",pts:["系统观念是运用事物普遍联系的观点，把握系统与要素、要素与要素、结构与层次、系统与环境之间相互作用的动态过程。坚持系统观念，要把握好全局与局部的关系，加强全局性谋划、战略性布局和整体性推进。","在社会历史发展过程中，人民群众起着决定性的作用。人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。"]}]},
@@ -1936,6 +1973,30 @@ function setKsFilter(name){
   root.innerHTML = ksMerged().filter(b => name === "全部" || b.subject === name).map(ksBlockHTML).join("");
   window.scrollTo(0, 0);
 }
+/* ================= 渲染：大牙带背 ================= */
+function renderDY(){
+  const root = document.getElementById("dyRoot");
+  if (!root) return;
+  const cnt = s => s.replace(/\s/g, "").length;
+  let out = "";
+  DY.forEach(part => {
+    const pn = part.items.reduce((a, it) =>
+      a + cnt(it.scope) + it.steps.reduce((b, s) => b + cnt(s.v), 0), 0);
+    out += `<div class="dy-part"><span class="dy-part-t">${part.part}</span><span class="dy-pn">${part.items.length} 个原理 · ${pn} 字</span></div>`;
+    part.items.forEach(it => {
+      const n = cnt(it.scope) + it.steps.reduce((b, s) => b + cnt(s.v), 0);
+      out += `<div class="dy-item">
+        <div class="dy-t">${it.t}<span class="dy-n">${n} 字</span></div>
+        <div class="dy-scope"><b>适用范围</b>${it.scope}</div>`;
+      it.steps.forEach(s => {
+        out += `<div class="dy-step"><span class="dy-k">${s.k}</span><p class="dy-v">${s.v.replace(/\n/g, "<br>")}</p></div>`;
+      });
+      out += `</div>`;
+    });
+  });
+  root.innerHTML = out;
+}
+
 /* ================= 渲染：官方背诵提纲 ================= */
 const OL_CN = "①②③④⑤⑥⑦⑧⑨";
 const OL_SET = {1:"卷（一）",2:"卷（二）",3:"卷（三）",4:"卷（四）"};
@@ -2071,6 +2132,7 @@ function renderXS(){
 function setXsFilter(v, kind){
   if (kind === "k") xsSubj = v; else xsFilter = v;
   renderXS();
+renderDY();
   const ol = document.getElementById("olRoot");
   if (ol && !ol.hidden) renderOL();
   window.scrollTo(0, 0);
@@ -2182,6 +2244,7 @@ function setXbFilter(name){
   xbFilter = name;
   renderXB();
 renderXS();
+renderDY();
   window.scrollTo(0, 0);
 }
 
@@ -2436,7 +2499,7 @@ document.getElementById("cardsRoot").addEventListener("click", e => {
 document.getElementById("prinBody").addEventListener("click", e => {
   const tr = e.target.closest("tr[data-link]");
   if (!tr || !tr.dataset.link) return;
-  switchView("xs");
+  switchView("cards");
   setTimeout(() => flashCard(tr.dataset.link), 60);
 });
 
@@ -2446,6 +2509,8 @@ renderPrinciples();
 renderKS();
 renderXB();
 renderXS();
+renderDY();
+switchView("xs");
 updateProgress();
 if (state.mode === "recite") document.body.classList.add("mode-recite");
 
